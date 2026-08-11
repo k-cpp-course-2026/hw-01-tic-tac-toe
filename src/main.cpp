@@ -36,26 +36,21 @@ R"( {} | {} | {}
         //выбор игрока + выполнение хода
         trust_flag = false;
         while (!trust_flag) {
-            // Приглашение БЕЗ перевода строки (ввод на той же строке)
+            // upd ввод
             if (timer % 2 != 0)
                 std::print("Player X: ");
             else
                 std::print("Player O: ");
 
             std::cin >> field_info;
-
-            if (timer % 2 != 0) {  // Ход X
+            if (timer % 2 != 0) {
                 if (field_info >= 1 && field_info <= 9 && field[field_info - 1] == '.') {
                     field[field_info - 1] = const_x;
-                    trust_flag = true;
-                }
-            } else {               // Ход O
+                    trust_flag = true;}} 
+                else {
                 if (field_info >= 1 && field_info <= 9 && field[field_info - 1] == '.') {
                     field[field_info - 1] = const_o;
-                    trust_flag = true;
-                }
-            }
-        }
+                    trust_flag = true;}}}
 
         //провека на победу
         for(const auto& win : wins){
@@ -63,7 +58,7 @@ R"( {} | {} | {}
                 win_flag = true;
                 char winner = field[win[0]];
                 std::println("Player {} won", winner);
-                // Вывод финального поля
+                // финальное поле при победе
                 std::println(
 R"( {} | {} | {}
 ---+---+---
@@ -71,11 +66,9 @@ R"( {} | {} | {}
 ---+---+---
  {} | {} | {})",
                     field[0], field[1], field[2], field[3], field[4], field[5], field[6], field[7], field[8]);
-                break;
-            }
-        }
+                break;}}
         
-        // Проверка ничьи
+        // проверка ничьи
         if(!win_flag){
             bool isDraw = true;
             for(int i = 0; i < 9; i++){
@@ -88,16 +81,14 @@ R"( {} | {} | {}
             if(isDraw){
                 win_flag = true;
                 std::println("Tie");
-                // Вывод финального поля
+                // поле в случае ничьи
                 std::println(
 R"( {} | {} | {}
 ---+---+---
  {} | {} | {}
 ---+---+---
  {} | {} | {})",
-                    field[0], field[1], field[2], field[3], field[4], field[5], field[6], field[7], field[8]);
-            }
-        }
+                    field[0], field[1], field[2], field[3], field[4], field[5], field[6], field[7], field[8]);}}
 
         if(!win_flag){ timer += 1; } //смена игрока
     }
